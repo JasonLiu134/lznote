@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marginalia – Notes & Flashcards</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+:root{--bg:#f6f4ef;--pn:#fff;--tx:#23262b;--mu:#6b7078;--ln:#dcd8cf;--ac:#2f5d8a;--ac2:#e8eef5;--cd:#fffdf5}
+:root[data-theme=dark]{--bg:#16181c;--pn:#1e2126;--tx:#e6e6e6;--mu:#9aa0a8;--ln:#343941;--ac:#7fb0e0;--ac2:#27313c;--cd:#262a30}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.5 Georgia,'Iowan Old Style',serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--pn);border:1px solid var(--ln);border-radius:5px;padding:3px 9px;cursor:pointer}
+button:hover{background:var(--ac2)}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.on{background:var(--ac2);border-color:var(--ac)}
+input,select,textarea{background:var(--pn);border:1px solid var(--ln);border-radius:5px;padding:3px 7px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+nav{display:flex;gap:6px;align-items:center;padding:8px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}
+nav b{font-size:18px;margin-right:16px}nav .sp{flex:1}
+#main{flex:1;min-height:0;display:flex}
+.side{width:260px;border-right:1px solid var(--ln);background:var(--pn);overflow:auto;padding:10px;flex-shrink:0}
+.side h4{margin:12px 0 4px;color:var(--mu);font-weight:normal}
+.it{display:flex;gap:4px;align-items:center;padding:3px 6px;border-radius:5px;cursor:pointer}
+.it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it.sel{background:var(--ac2)}
+.it small{color:var(--mu)}.it button{padding:0 5px;font-size:12px}.ind{margin-left:14px}
+.work{flex:1;min-width:0;display:flex;flex-direction:column}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px;background:var(--pn);border-bottom:1px solid var(--ln);align-items:center}
+.tb input[type=color]{padding:0;width:28px;height:26px}
+#sc{flex:1;overflow:auto;background:var(--pn)}#sc.dm{box-shadow:inset 0 0 0 3px #c0504d}#pg{position:relative;min-height:100%;display:flex;flex-direction:column}
+#ed{position:relative;flex:1;padding:36px max(24px,calc(50% - 400px));outline:none;font-size:16px;line-height:1.7}
+.lay{position:absolute;left:0;top:0}canvas.lay{touch-action:none;cursor:crosshair}.limg{transform-origin:center;touch-action:none}.sl{outline:2px solid var(--ac)}
+.hd{position:absolute;width:14px;height:14px;background:var(--ac);border:2px solid #fff;border-radius:3px;z-index:9999;display:none;touch-action:none}#hnd{cursor:nwse-resize}#hE,#hW{cursor:ew-resize}#hN,#hS{cursor:ns-resize}
+#lp{width:230px;border-left:1px solid var(--ln);background:var(--pn);overflow:auto;padding:10px}.rowb{align-items:center;flex-wrap:wrap;gap:6px;padding:5px 10px;background:var(--ac2);border-bottom:1px solid var(--ln)}
+#ed img{max-width:100%;cursor:pointer}#ed .hl{background:#fff176;color:#222;border-bottom:2px dotted #b8860b}
+.math{cursor:pointer;border-radius:4px;padding:0 3px}.math:hover{outline:2px solid var(--ac);background:var(--ac2)}.math[data-d="1"]{display:block}.math.err{color:#c0392b;font-family:monospace}
+.cbw{border:1px solid var(--ln);border-radius:6px;margin:10px 0;resize:both;overflow:auto;min-width:240px;max-width:100%;height:160px;display:flex;flex-direction:column}
+.cbw header{display:flex;gap:6px;padding:3px 6px;background:var(--ac2);font:12px sans-serif}
+.cbw pre{margin:0;flex:1;overflow:auto;padding:8px;font:13px/1.5 ui-monospace,Menlo,monospace;background:#fafafa;color:#222;white-space:pre;outline:none;counter-reset:l;tab-size:4}
+.status{color:var(--mu);font:12px sans-serif;margin-left:auto}
+.pad{padding:18px;overflow:auto;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--cd);border:1px solid var(--ln);border-top:3px solid #c0504d;border-radius:4px;padding:10px 12px;background-image:repeating-linear-gradient(transparent 0 25px,rgba(70,110,170,.18) 25px 26px);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card .f{font-weight:bold;min-height:52px}.card .b{color:var(--mu);margin-top:6px;border-top:1px solid var(--ln);padding-top:4px;max-height:80px;overflow:hidden}
+.card .a{display:flex;gap:4px;margin-top:6px;align-items:center;font:12px sans-serif}
+.s0{border-top-color:#c0504d}.s1{border-top-color:#e0a030}.s2{border-top-color:#3a9a5b}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;display:flex}.bar i{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9}
+.box{background:var(--pn);border-radius:8px;padding:18px;width:min(640px,94vw);max-height:92vh;overflow:auto}
+.side-ed{min-height:110px;border:1px solid var(--ln);border-radius:4px;padding:8px;background:var(--cd);margin:4px 0 10px}
+body.rev #main{background:#20232a}
+.rv{margin:auto;width:min(620px,92vw);text-align:center}
+.rv .face{background:var(--cd);color:var(--tx);min-height:260px;border-radius:6px;border-top:5px solid var(--ac);padding:28px;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.rv .face img,.side-ed img{max-width:100%;max-height:200px}.rv .row{margin:14px 0;display:flex;gap:8px;justify-content:center;color:#ddd}
+.empty{color:var(--mu);padding:30px;text-align:center}
+.dtop{box-shadow:0 -2px 0 var(--ac)}.dbot{box-shadow:0 2px 0 var(--ac)}.din{outline:2px dashed var(--ac)}h4[data-u]{padding:3px 4px;border-radius:4px}kbd{background:var(--ac2);border:1px solid var(--ln);border-radius:4px;padding:1px 5px;font:12px monospace}
+@media(max-width:720px){.side{width:190px}}
+</style></head><body>
+<nav><b>Marginalia</b><button id="tN">Notes</button><button id="tF">Flashcards</button><button id="tK">Hotkeys</button><button id="tS">Settings</button><span class="sp"></span></nav>
+<div id="main"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* ---------- storage (IndexedDB) ---------- */
+let db;const STORES=['folders','notes','decks','cards','images','meta'];
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('marginalia',1);r.onupgradeneeded=()=>STORES.forEach(s=>r.result.createObjectStore(s,{keyPath:'id'}));r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)});
+const tx=(s,m,f)=>new Promise((ok,no)=>{const t=db.transaction(s,m),r=f(t.objectStore(s));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)});
+const put=(s,o)=>tx(s,'readwrite',x=>x.put(o)).catch(e=>alert('Storage error: '+e.message));
+const del=(s,id)=>tx(s,'readwrite',x=>x.delete(id));const all=s=>tx(s,'readonly',x=>x.getAll());
+const S={folders:[],notes:[],decks:[],cards:[],view:'notes',note:null,deck:null,filter:'all',q:'',cq:'',theme:'light'};
+/* ---------- shared helpers ---------- */
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box">'+html+'</div>';m.onclick=e=>{if(e.target==m)m.remove()};document.body.append(m);return m}
+window.alert=m=>{const d=modal(`<p style="margin-top:0;white-space:pre-wrap">${esc(m)}</p><div style="text-align:right"><button class="p">OK</button></div>`);d.querySelector('button').onclick=()=>d.remove()};
+const dlg=(msg,inp,def)=>new Promise(r=>{const m=modal(`<p style="margin-top:0;white-space:pre-wrap">${esc(msg)}</p>${inp?`<input id="ai" style="width:100%" value="${esc(def)}">`:''}<div style="display:flex;gap:6px;justify-content:flex-end;margin-top:12px"><button id="c">Cancel</button><button class="p" id="o">OK</button></div>`),i=m.querySelector('#ai'),f=v=>{m.remove();r(v)};if(i){i.focus();i.select()}m.querySelector('#o').onclick=()=>f(i?i.value:true);m.querySelector('#c').onclick=()=>f(inp?null:false);m.onclick=e=>{if(e.target==m)f(inp?null:false)};m.onkeydown=e=>{if(e.key=='Enter')f(i?i.value:true);if(e.key=='Escape')f(inp?null:false)}});
+const ask=(msg,def='')=>dlg(msg,true,def);
+const sure=m=>dlg(m,false);
+function mathRender(root){root.querySelectorAll('.math').forEach(el=>{el.title='Click to edit equation';try{katex.render(el.dataset.tex,el,{displayMode:el.dataset.d=='1',throwOnError:true});el.classList.remove('err')}catch(e){el.classList.add('err');el.textContent='⚠ '+e.message.replace('KaTeX parse error: ','')}})}
+function autoMath(root){try{renderMathInElement(root,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}catch(e){}}
+async function resolveImgs(root){for(const im of root.querySelectorAll('img[data-img]')){const r=await tx('images','readonly',x=>x.get(im.dataset.img));if(r)im.src=URL.createObjectURL(r.blob)}}
+async function addImage(file,root){if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){alert('Use a PNG, JPEG or WebP image.');return}const id=uid();await put('images',{id,blob:file});const im=document.createElement('img');im.dataset.img=id;im.src=URL.createObjectURL(file);return im}
+function pickImage(cb){const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp';i.onchange=async()=>{if(i.files[0]){const im=await addImage(i.files[0]);if(im)cb(im)}};i.click()}
+function insertNode(n){const s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();r.insertNode(n);r.setStartAfter(n);r.collapse(true);s.removeAllRanges();s.addRange(r)}
+function serialize(el){const c=el.cloneNode(true);c.querySelectorAll('img[data-img]').forEach(i=>i.removeAttribute('src'));c.querySelectorAll('.math').forEach(m=>m.innerHTML='');c.querySelectorAll('.cbw pre').forEach(p=>p.innerHTML=esc(p.textContent));return c.innerHTML}
+/* ---------- navigation ---------- */
+function go(v){S.view=v;document.body.classList.remove('rev');['N','F','S'].forEach(k=>$('#t'+k).classList.toggle('on',k==v[0].toUpperCase()));({notes:viewNotes,cards:viewCards,set:viewSet})[v]()}
+$('#tN').onclick=()=>go('notes');$('#tF').onclick=()=>go('cards');$('#tS').onclick=()=>go('set');
+$('#tK').onclick=()=>{const R=(k,d)=>`<tr><td style="padding:2px 14px 2px 0"><kbd>${k}</kbd></td><td>${d}</td></tr>`;modal(`<h3 style="margin-top:0">Hotkeys</h3><b>Notes</b><table>${R('Ctrl/⌘ + B','Bold')}${R('Ctrl/⌘ + I','Italic')}${R('Ctrl/⌘ + U','Underline')}${R('Ctrl/⌘ + Shift + X','Strikethrough')}${R('Ctrl/⌘ + Z','Undo')}${R('Ctrl/⌘ + Y or Shift + Z','Redo')}${R('Ctrl/⌘ + C / X / V','Copy / cut / paste (images paste too)')}${R('Tab (in code block)','Insert 4 spaces')}</table><b>Dialogs</b><table>${R('Enter','Confirm')}${R('Esc','Cancel')}</table><b>Flashcard review</b><table>${R('Space','Flip card')}${R('← / →','Previous / next')}${R('1 / 2 / 3','Not learned / Needs review / Learned')}${R('Esc','Exit review')}</table><div style="text-align:right"><button class="p" onclick="this.closest('.modal').remove()">Close</button></div>`)};
+/* ---------- NOTES ---------- */
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+function viewNotes(){
+ $('#main').innerHTML=`<div class="side"><div style="display:flex;gap:4px"><button class="p" id="nn">+ Note</button><button id="nf">+ Folder</button><button id="ca" title="Collapse / expand all folders">▾▸</button></div><input id="sq" placeholder="Search notes…" style="width:100%;margin-top:8px" value="${esc(S.q)}"><div id="tree"></div></div><div class="work" id="nw"></div>`;
+ $('#nn').onclick=()=>newNote(null);$('#nf').onclick=async()=>{const n=await ask('Folder name (e.g. a course)');if(n){const f={id:uid(),name:n};S.folders.push(f);await put('folders',f);tree()}};
+ $('#sq').oninput=e=>{S.q=e.target.value;tree()};tree();dnd();openNote(S.note)}
+async function newNote(folder){const n={id:uid(),title:'Untitled note',folder,html:'<p><br></p>',t:Date.now()};S.notes.push(n);await put('notes',n);openNote(n.id)}
+function tree(){const q=S.q.toLowerCase(),vis=n=>!q||n.title.toLowerCase().includes(q)||plain(n.html).toLowerCase().includes(q);
+ const row=n=>`<div class="it ind ${n.id==S.note?'sel':''}" draggable="true" data-n="${n.id}"><span>${esc(n.title)}</span><button data-a="ren" title="Rename">✎</button><button data-a="dup" title="Duplicate">⧉</button><button data-a="del" title="Delete">✕</button></div>`;
+ let h='';for(const f of S.folders){const ns=S.notes.filter(n=>n.folder==f.id&&vis(n));if(q&&!ns.length)continue;h+=`<div class="it" draggable="true" data-f="${f.id}"><span>${f.c&&!q?'▸':'▾'} 📁 ${esc(f.name)}</span><small>${ns.length}</small><button data-a="add" title="New note here">+</button><button data-a="fren" title="Rename">✎</button><button data-a="fdel" title="Delete folder">✕</button></div>`+(f.c&&!q?'':ns.map(row).join(''))}
+ const un=S.notes.filter(n=>!S.folders.some(f=>f.id==n.folder)&&vis(n));h+='<h4 data-u="1">Unfiled (drop here to remove from a folder)</h4>'+un.map(row).join('');
+ $('#tree').innerHTML=h||'<div class="empty">No notes yet. Create one to start.</div>';
+ $('#tree').onclick=async e=>{const it=e.target.closest('.it');if(!it)return;const a=e.target.dataset.a,n=S.notes.find(x=>x.id==it.dataset.n),f=S.folders.find(x=>x.id==it.dataset.f);
+  if(f&&(!a||a=='tog')){f.c=!f.c;await put('folders',f);tree();return}
+  if(a=='add'){f.c=false;await put('folders',f);return newNote(f.id)}
+  if(a=='fren'){const v=await ask('Rename folder',f.name);if(v){f.name=v;await put('folders',f);tree()}return}
+  if(a=='fdel'){const c=S.notes.filter(x=>x.folder==f.id).length;if(await sure(`Delete folder "${f.name}" and its ${c} note(s)? This cannot be undone.`)){for(const x of S.notes.filter(x=>x.folder==f.id))await del('notes',x.id);S.notes=S.notes.filter(x=>x.folder!=f.id);S.folders=S.folders.filter(x=>x!=f);await del('folders',f.id);if(!S.notes.some(x=>x.id==S.note))S.note=null;viewNotes()}return}
+  if(!n)return;
+  if(a=='ren'){const v=await ask('Rename note',n.title);if(v){n.title=v;await put('notes',n);tree();if(n.id==S.note)$('#ntitle').value=v}}
+  else if(a=='dup'){const c={...n,id:uid(),title:n.title+' (copy)',t:Date.now(),o:undefined};S.notes.push(c);await put('notes',c);openNote(c.id)}
+  else if(a=='del'){if(await sure(`Delete "${n.title}"?`)){S.notes=S.notes.filter(x=>x!=n);await del('notes',n.id);if(S.note==n.id)S.note=null;tree();openNote(S.note)}}
+  else openNote(n.id)}}
+function dnd(){const T$=$('#tree'),clr=()=>T$.querySelectorAll('.dtop,.dbot,.din').forEach(x=>x.classList.remove('dtop','dbot','din'));
+ $('#ca').onclick=async()=>{const to=!S.folders.every(f=>f.c);for(const f of S.folders){f.c=to;await put('folders',f)}tree()};
+ T$.ondragstart=e=>{const it=e.target.closest('.it');if(!it)return;S.drag=it.dataset.n?{t:'n',id:it.dataset.n}:{t:'f',id:it.dataset.f};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',S.drag.id)};
+ T$.ondragend=()=>{S.drag=null;clr()};
+ T$.ondragover=e=>{if(!S.drag)return;const it=e.target.closest('.it,h4[data-u]');if(!it)return;e.preventDefault();clr();const r=it.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;it.classList.add((it.dataset.f&&S.drag.t=='n')||it.dataset.u?'din':up?'dtop':'dbot')};
+ T$.ondrop=async e=>{e.preventDefault();const d=S.drag,it=e.target.closest('.it,h4[data-u]');S.drag=null;clr();if(!d||!it)return;const r=it.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;
+  if(d.t=='n'){const n=S.notes.find(x=>x.id==d.id);if(it.dataset.n==d.id)return;S.notes=S.notes.filter(x=>x!=n);
+   if(it.dataset.n){const t=S.notes.find(x=>x.id==it.dataset.n);n.folder=t.folder;S.notes.splice(S.notes.indexOf(t)+(up?0:1),0,n)}
+   else{n.folder=it.dataset.f||null;S.notes.push(n);const f=S.folders.find(x=>x.id==n.folder);if(f)f.c=false}}
+  else{const f=S.folders.find(x=>x.id==d.id),t=it.dataset.f?S.folders.find(x=>x.id==it.dataset.f):it.dataset.n?S.folders.find(x=>x.id==S.notes.find(y=>y.id==it.dataset.n).folder):null;if(!t||t==f)return;S.folders=S.folders.filter(x=>x!=f);S.folders.splice(S.folders.indexOf(t)+(up?0:1),0,f)}
+  S.notes.forEach((x,i)=>x.o=i);S.folders.forEach((x,i)=>x.o=i);for(const x of S.notes)await put('notes',x);for(const x of S.folders)await put('folders',x);tree()}}
+function btn(l,c,t){return `<button data-c="${c}" title="${t}">${l}</button>`}
+function openNote(id){const n=S.notes.find(x=>x.id==id);S.note=n?n.id:null;const w=$('#nw');
+ if(!n){w.innerHTML='<div class="empty">Select or create a note.</div>';tree();return}
+ w.innerHTML=`<div class="tb"><input id="ntitle" style="width:200px;font-weight:bold" value="${esc(n.title)}">
+ <select id="blk"><option value="p">Paragraph</option><option value="h1">Heading</option><option value="h2">Subheading</option><option value="h3">Heading 3</option></select>
+ <select id="fs"><option value="2">Small</option><option value="3" selected>Normal</option><option value="5">Large</option><option value="6">Huge</option></select>
+ ${btn('<b>B</b>','bold','Bold (Ctrl+B)')}${btn('<i>I</i>','italic','Italic')}${btn('<u>U</u>','underline','Underline')}${btn('<s>S</s>','strikeThrough','Strikethrough')}
+ <input type="color" id="fc" value="#c0392b" title="Text color"><input type="color" id="hc" value="#fff176" title="Highlight color"><button id="hlb" title="Highlight with comment">💬 Highlight</button>
+ ${btn('• List','insertUnorderedList','Bulleted')}${btn('1. List','insertOrderedList','Numbered')}${btn('⇤','justifyLeft','Left')}${btn('↔','justifyCenter','Center')}${btn('⇥','justifyRight','Right')}
+ <button id="lk">🔗</button>${btn('↶','undo','Undo')}${btn('↷','redo','Redo')}
+ <button id="mi" title="Insert equation (inline or centered)">∑ Equation</button><button id="cb">{ } Code</button><button id="im">🖼 Image</button><button id="dmb" title="Draw on the page">✏ Draw</button><button id="lyb">☰ Layers</button><span class="status" id="st">Saved</span></div>
+ <div id="dt" class="rowb" style="display:none"><b>Drawing on: <span id="dl2"></span></b><input type="color" id="dc" value="#dd3333"><select id="dw"><option value="2">Thin</option><option value="3" selected>Medium</option><option value="8">Thick</option><option value="16">Marker</option></select><button id="dp" class="on">Pen</button><button id="de">Eraser</button><button id="du">↶ Undo</button><button id="dr">↷ Redo</button><button id="dx">Clear layer</button><button class="p" id="dd">Done</button></div>
+ <div id="ib" class="rowb" style="display:none"><b>Image</b><button id="ial" title="Align left">⇤</button><button id="iac" title="Center">↔</button><button id="iar" title="Align right">⇥</button><button id="isb">− Smaller</button><button id="ilb">+ Larger</button><button id="r90">⟳ 90°</button><button id="r180">⟳ 180°</button><button id="i2l">Convert to layer</button><button id="ix">Delete</button><small>Drag the squares to stretch. To move a layer image, stretch one side and shrink the opposite side.</small></div>
+ <div style="flex:1;min-height:0;display:flex"><div id="sc"><div id="pg"><div id="ed" contenteditable="true" spellcheck="true">${n.html}</div><div class="hd" id="hnd"></div><div class="hd" id="hE"></div><div class="hd" id="hW"></div><div class="hd" id="hS"></div><div class="hd" id="hN"></div></div></div><div id="lp"></div></div>`;
+ const ed=$('#ed');mathRender(ed);resolveImgs(ed);ed.querySelectorAll('.cbw').forEach(wireCode);tree();initLayers(n);const myL=L;buildLayers();wireLayerUI();applyLayers();panel();
+ let tm;const save=()=>{$('#st').textContent='Saving…';clearTimeout(tm);tm=setTimeout(async()=>{n.html=serialize(ed);n.layers=myL;n.t=Date.now();await put('notes',n);$('#st').textContent='Saved'},500)};
+ saveFn=save;ed.oninput=save;ed.onkeydown=e=>{if(e.ctrlKey||e.metaKey){const k=e.shiftKey&&e.key.toLowerCase()=='x'?'strikeThrough':{b:'bold',i:'italic',u:'underline'}[e.key.toLowerCase()];if(k){e.preventDefault();document.execCommand(k);updTb();save()}}};$('#ntitle').oninput=e=>{n.title=e.target.value||'Untitled';save();tree()};
+ w.querySelector('.tb').onmousedown=e=>{if(e.target.tagName=='BUTTON')e.preventDefault()};
+ w.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ed.focus();document.execCommand(b.dataset.c);updTb();save()});
+ $('#blk').onchange=e=>{ed.focus();document.execCommand('formatBlock',false,e.target.value);save()};
+ $('#fs').onchange=e=>{ed.focus();document.execCommand('fontSize',false,e.target.value);save()};
+ $('#fc').oninput=e=>setColor('color',e.target.value);
+ $('#hc').oninput=e=>setColor('backgroundColor',e.target.value);
+ function setColor(prop,val){restore();const s=getSelection();if(!s.rangeCount)return;if(!s.isCollapsed){document.execCommand('styleWithCSS',false,true);document.execCommand(prop=='color'?'foreColor':'hiliteColor',false,val);save();return}
+  const r=s.getRangeAt(0),n=r.startContainer,pe=n.parentNode;let sp;if(n.nodeType==3&&pe.dataset&&pe.dataset.pend&&n.data=='\u200b')sp=pe;else{sp=document.createElement('span');sp.dataset.pend=1;sp.append(document.createTextNode('\u200b'));r.insertNode(sp)}
+  sp.style[prop]=val;const nr=document.createRange();nr.setStart(sp.firstChild,1);nr.collapse(true);s.removeAllRanges();s.addRange(nr);saved=nr.cloneRange();save()}
+ let saved;const keep=()=>{const s=getSelection();saved=s.rangeCount?s.getRangeAt(0).cloneRange():null};ed.onmouseup=ed.onkeyup=keep;
+ const restore=()=>{ed.focus();if(saved){const s=getSelection();s.removeAllRanges();s.addRange(saved)}};
+ $('#hlb').onclick=async()=>{restore();const s=getSelection();if(s.isCollapsed){alert('Select some text first.');return}const r=s.getRangeAt(0).cloneRange(),c=await ask('Comment (optional):','');if(c===null)return;const sp=document.createElement('span');sp.className='hl';sp.style.background=$('#hc').value;if(c)sp.title=c;try{r.surroundContents(sp)}catch(e){alert('Select text within a single paragraph.')}save()};
+ $('#lk').onclick=async()=>{restore();const s0=getSelection(),r=s0.rangeCount?s0.getRangeAt(0).cloneRange():null,u=await ask('Link URL','https://');if(u){ed.focus();if(r){const s=getSelection();s.removeAllRanges();s.addRange(r)}document.execCommand('createLink',false,u);ed.querySelectorAll('a').forEach(a=>a.target='_blank')}save()};
+ $('#mi').onclick=()=>{restore();mathDialog(null,false,save)};
+ $('#cb').onclick=()=>{restore();const d=codeBlock('python','');insertNode(d);insertNode(document.createElement('br'));wireCode(d);save()};
+ $('#im').onclick=()=>{restore();pickImage(im=>{restore();if(saved&&ed.contains(saved.commonAncestorContainer))insertNode(im);else ed.append(im);save()})};
+ ed.onclick=e=>{const t=e.target,m=t.closest('.math');if(m)mathDialog(m,m.dataset.d=='1',save);else if(t.tagName=='IMG')selectImg(t,null)};
+ ed.onpaste=e=>{const f=[...(e.clipboardData.files||[])][0];if(f&&f.type.startsWith('image/')){e.preventDefault();addImage(f).then(im=>{if(im){insertNode(im);save()}})}};
+ ed.addEventListener('change',save)}
+const LANGS=['python','javascript','typescript','java','cpp','sql','r','bash','xml','css'],LN={xml:'HTML',cpp:'C++',css:'CSS',sql:'SQL',r:'R'};
+function codeBlock(lang,code){const d=document.createElement('div');d.className='cbw';d.contentEditable='false';d.dataset.lang=lang;d.innerHTML=`<header><select>${LANGS.map(l=>`<option value="${l}" ${l==lang?'selected':''}>${LN[l]||l}</option>`).join('')}</select><button>Copy</button></header><pre contenteditable="true" spellcheck="false">${esc(code)}</pre>`;return d}
+function wireCode(d){const p=d.querySelector('pre'),s=d.querySelector('select'),hi=()=>{p.textContent=p.textContent;p.className='language-'+s.value;delete p.dataset.highlighted;try{hljs.highlightElement(p)}catch(e){}};
+ s.onchange=()=>{d.dataset.lang=s.value;[...s.options].forEach(o=>o.toggleAttribute('selected',o.value==s.value));hi();d.dispatchEvent(new Event('input',{bubbles:true}))};
+ d.querySelector('button').onclick=async e=>{await navigator.clipboard.writeText(p.textContent);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1200)};
+ p.onfocus=()=>{p.textContent=p.textContent};p.onblur=hi;p.onkeydown=e=>{if(e.key=='Tab'){e.preventDefault();document.execCommand('insertText',false,'    ')}};
+ p.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
+ s.value=d.dataset.lang;setTimeout(hi,50)}
+const SNIP={'Fraction':'\\frac{a}{b}','Integral':'\\int_{a}^{b} f(x)\\,dx','Sum':'\\sum_{i=1}^{n} x_i','Limit':'\\lim_{x\\to 0} \\frac{\\sin x}{x}','Derivative':'\\frac{d}{dx} f(x)','Matrix':'\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}','Probability':'P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}','Expectation':'\\mathbb{E}[X]','Greek':'\\alpha\\beta\\gamma\\theta\\lambda\\mu\\sigma\\Omega'};
+function mathDialog(el,disp,done){const s0=getSelection(),rg=s0.rangeCount?s0.getRangeAt(0).cloneRange():null;const m=modal(`<h3 style="margin-top:0">${el?'Edit':'Insert'} equation</h3><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">${Object.keys(SNIP).map(k=>`<button data-s="${k}">${k}</button>`).join('')}</div>
+ <textarea id="tex" rows="4" style="width:100%;font-family:monospace" placeholder="LaTeX, e.g. \\frac{a}{b}">${esc(el?el.dataset.tex:'')}</textarea>
+ <label><input type="checkbox" id="dm" ${disp?'checked':''}> Display (centered) equation</label>
+ <div id="pv" style="min-height:60px;padding:10px;border:1px dashed var(--ln);margin:8px 0;overflow:auto"></div>
+ <div style="display:flex;gap:6px;justify-content:flex-end">${el?'<button id="rm">Remove</button>':''}<button id="cx">Cancel</button><button class="p" id="ok">${el?'Update':'Insert'}</button></div>`);
+ const t=m.querySelector('#tex'),pv=m.querySelector('#pv'),up=()=>{try{katex.render(t.value,pv,{displayMode:m.querySelector('#dm').checked,throwOnError:true})}catch(e){pv.innerHTML='<span style="color:#c0392b;font-family:monospace">'+esc(e.message.replace('KaTeX parse error: ',''))+'</span>'}};
+ t.oninput=up;m.querySelector('#dm').onchange=up;up();t.focus();
+ m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{t.setRangeText(SNIP[b.dataset.s],t.selectionStart,t.selectionEnd,'end');up();t.focus()});
+ t.onkeydown=e=>{if(e.key=='{'||e.key=='('){/* basic auto-close */}};
+ m.querySelector('#cx').onclick=()=>m.remove();if(el)m.querySelector('#rm').onclick=()=>{el.remove();m.remove();done()};
+ m.querySelector('#ok').onclick=()=>{if(!t.value.trim())return m.remove();const s=el||document.createElement('span');s.className='math';s.contentEditable='false';s.dataset.tex=t.value;s.dataset.d=m.querySelector('#dm').checked?'1':'0';if(!el){const ed=$('#ed');ed.focus();if(rg&&ed.contains(rg.commonAncestorContainer)){const g=getSelection();g.removeAllRanges();g.addRange(rg);insertNode(s)}else ed.append(s)}mathRender($('#ed'));m.remove();done()}}
+/* ---------- LAYERS, DRAWING, IMAGE TOOLS ---------- */
+let L=[],act='text',dm=false,mv=false,sel=null,saveFn=()=>{};const T={c:'#d33',w:3,e:false},RS={};
+const LID=id=>L.find(l=>l.id==id),lay=l=>$('#pg [data-id="'+l.id+'"]');
+const HD={'#hnd':[1,1,0,0],'#hE':[1,0,0,0],'#hW':[1,0,1,0],'#hS':[0,1,0,0],'#hN':[0,1,0,1]};
+function snap(){const el=sel.el,l=sel.l,w=el.offsetWidth,h=el.offsetHeight,r=(+el.dataset.rot||0)%180!=0;return{w,h,r,x:l?l.x:0,y:l?l.y:0,vw:r?h:w,vh:r?w:h}}
+function rz(s,dvx,dvy,wst,nth){const vw=Math.max(30,s.vw+dvx),vh=Math.max(30,s.vh+dvy),w=s.r?vh:vw,h=s.r?vw:vh,el=sel.el;el.style.width=w+'px';el.style.height=h+'px';
+ if(sel.l){const l=sel.l,cx=s.x+s.w/2,cy=s.y+s.h/2,ncx=wst?cx+s.vw/2-vw/2:cx-s.vw/2+vw/2,ncy=nth?cy+s.vh/2-vh/2:cy-s.vh/2+vh/2;l.w=w;l.h=h;l.x=ncx-w/2;l.y=ncy-h/2;place(el,l)}placeH()}
+function align(a){const el=sel.el;if(sel.l){const l=sel.l,s=snap(),pw=$('#pg').clientWidth,vl=a=='l'?24:a=='c'?(pw-s.vw)/2:pw-s.vw-24;l.x=vl+s.vw/2-s.w/2;place(el,l)}else{el.style.display='block';el.style.margin=a=='l'?'0 auto 0 0':a=='c'?'0 auto':'0 0 0 auto'}placeH();saveFn()}
+function undoD(){const l=LID(act);if(l&&l.strokes&&l.strokes.length){(RS[l.id]=RS[l.id]||[]).push(l.strokes.pop());redraw(l);saveFn()}}
+function redoD(){const l=LID(act),s=l&&RS[l.id]&&RS[l.id].pop();if(s){l.strokes.push(s);redraw(l);saveFn()}}
+document.addEventListener('keydown',e=>{if(!dm||!(e.ctrlKey||e.metaKey)||e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();undoD()}else if((k=='z'&&e.shiftKey)||k=='y'){e.preventDefault();redoD()}});
+function updTb(){document.querySelectorAll('.tb [data-c]').forEach(b=>{try{b.classList.toggle('on',document.queryCommandState(b.dataset.c))}catch(e){}})}
+document.addEventListener('selectionchange',()=>{if(document.activeElement&&document.activeElement.id=='ed')updTb()});
+function initLayers(n){L=n.layers&&n.layers.length?n.layers:[];if(!L.some(l=>l.type=='text'))L.unshift({id:'text',type:'text',name:'Text',vis:true});n.layers=L;act='text';dm=false;sel=null}
+function place(im,l){im.style.left=l.x+'px';im.style.top=l.y+'px';im.style.width=l.w+'px';im.style.height=l.h?l.h+'px':'';im.style.transform='rotate('+(l.rot||0)+'deg)';im.dataset.rot=l.rot||0}
+function seg(c,s,a,b){const g=c.getContext('2d');g.globalCompositeOperation=s.e?'destination-out':'source-over';g.strokeStyle=s.c;g.lineWidth=s.w;g.lineCap='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.globalCompositeOperation='source-over'}
+function redraw(l){const c=lay(l);if(!c)return;c.getContext('2d').clearRect(0,0,c.width,c.height);for(const s of l.strokes){const p=s.p;if(p.length==1)seg(c,s,p[0],[p[0][0]+.01,p[0][1]]);for(let i=1;i<p.length;i++)seg(c,s,p[i-1],p[i])}}
+function sizeC(){const pg=$('#pg');if(!pg)return;L.filter(l=>l.type=='draw').forEach(l=>{const c=lay(l);if(!c)return;if(c.width!=pg.clientWidth||c.height!=pg.clientHeight){c.width=pg.clientWidth;c.height=pg.clientHeight}redraw(l)})}
+function buildLayers(){const pg=$('#pg');pg.querySelectorAll('.lay').forEach(e=>e.remove());
+ for(const l of L){if(l.type=='draw'){const c=document.createElement('canvas');c.className='lay';c.dataset.id=l.id;pg.append(c);
+   c.onpointerdown=e=>{if(!dm||l.id!=act)return;c.setPointerCapture(e.pointerId);const s={c:T.c,w:T.e?T.w*4:T.w,e:T.e,p:[[e.offsetX,e.offsetY]]};l.strokes.push(s);RS[l.id]=[];c._s=s;seg(c,s,s.p[0],[e.offsetX+.01,e.offsetY])};
+   c.onpointermove=e=>{const s=c._s;if(!s)return;const q=s.p[s.p.length-1],n=[e.offsetX,e.offsetY];s.p.push(n);seg(c,s,q,n)};
+   c.onpointerup=c.onpointercancel=()=>{if(c._s){c._s=null;saveFn()}}}
+  else if(l.type=='image'){const im=document.createElement('img');im.className='lay limg';im.dataset.id=l.id;im.dataset.img=l.img;pg.append(im);place(im,l);
+   im.onpointerdown=e=>{if(l.id!=act||dm||!mv)return;im.setPointerCapture(e.pointerId);const x0=e.clientX,y0=e.clientY,ox=l.x,oy=l.y;selectImg(im,l);
+    im.onpointermove=m=>{if(!(m.buttons&1)){im.onpointermove=im.onpointerup=null;saveFn();return}l.x=ox+m.clientX-x0;l.y=oy+m.clientY-y0;place(im,l);placeH()};im.onpointerup=()=>{im.onpointermove=im.onpointerup=null;saveFn()}}}}
+ sizeC();resolveImgs(pg);if(window.RO)RO.disconnect();window.RO=new ResizeObserver(()=>requestAnimationFrame(()=>{sizeC();placeH()}));RO.observe(pg)}
+window.addEventListener('error',e=>{if(/ResizeObserver loop/.test(e.message))e.stopImmediatePropagation()});
+function applyLayers(){const a=LID(act)||L[0];L.forEach((l,i)=>{const e=l.type=='text'?$('#ed'):lay(l);if(!e)return;e.style.zIndex=i+1;e.style.visibility=l.vis?'':'hidden';
+  e.style.pointerEvents=l.type=='draw'?(dm&&l.id==act?'auto':'none'):l.type=='image'?(!dm&&l.id==act?'auto':'none'):(dm||a.type=='image'?'none':'auto')});
+ $('#sc').classList.toggle('dm',dm);$('#dt').style.display=dm?'flex':'none';$('#dl2').textContent=a.name;$('#dmb').classList.toggle('on',dm);placeH()}
+function refresh(){applyLayers();panel();saveFn()}
+function addDraw(){const l={id:uid(),type:'draw',name:'Drawing '+(L.filter(x=>x.type=='draw').length+1),vis:true,strokes:[]};L.push(l);act=l.id;buildLayers();refresh()}
+function setDraw(on){dm=on;if(on){selectImg(null);let l=LID(act);if(!l||l.type!='draw'){l=[...L].reverse().find(x=>x.type=='draw');if(l)act=l.id}if(l){l.vis=true;refresh()}else addDraw()}else refresh()}
+function panel(){$('#lp').innerHTML='<button id="ld" style="margin-bottom:8px">+ Drawing layer</button>'+[...L].reverse().map(l=>{const i=L.indexOf(l);return `<div class="it ${l.id==act?'sel':''}" data-l="${l.id}"><button data-a="eye" title="Show/hide">${l.vis?'👁':'–'}</button><span>${l.type=='draw'?'✏':l.type=='image'?'🖼':'T'} ${esc(l.name)}</span><button data-a="ren" title="Rename layer">✎</button><button data-a="up" title="Bring forward" ${i==L.length-1?'disabled':''}>▲</button><button data-a="dn" title="Send back" ${i==0?'disabled':''}>▼</button>${l.type!='text'?'<button data-a="x" title="Delete layer">✕</button>':''}</div>`}).join('')+'<p style="font:12px sans-serif;color:var(--mu)">Top of the list is in front. Click a layer to edit it; double-click to rename. Select the Text layer to type.</p>'}
+function selectImg(el,l){document.querySelectorAll('.sl').forEach(e=>e.classList.remove('sl'));sel=el?{el,l}:null;if(el)el.classList.add('sl');$('#ib').style.display=el?'flex':'none';if(el)$('#i2l').style.display=l?'none':'';placeH()}
+function placeH(){const ids=['#hnd','#hE','#hW','#hS','#hN'],hs=ids.map(x=>$(x));if(!hs[0])return;if(!sel||!sel.el.isConnected){hs.forEach(h=>h.style.display='none');return}const r=sel.el.getBoundingClientRect(),p=$('#pg').getBoundingClientRect(),mx=(r.left+r.right)/2,my=(r.top+r.bottom)/2,pos=[[r.right,r.bottom],[r.right,my],[r.left,my],[mx,r.bottom],[mx,r.top]];hs.forEach((h,i)=>{h.style.display='block';h.style.left=pos[i][0]-p.left-8+'px';h.style.top=pos[i][1]-p.top-8+'px'})}
+function setW(w){w=Math.max(30,Math.round(w));sel.el.style.width=w+'px';if(sel.l)sel.l.w=w;placeH()}
+function rotate(d){const el=sel.el,r=((+el.dataset.rot||0)+d)%360;el.dataset.rot=r;el.style.transform='rotate('+r+'deg)';if(sel.l)sel.l.rot=r;placeH();saveFn()}
+function wireLayerUI(){
+ const tl=()=>{$('#dp').classList.toggle('on',!T.e);$('#de').classList.toggle('on',T.e)};
+ $('#dmb').onclick=()=>setDraw(!dm);$('#dd').onclick=()=>setDraw(false);$('#lyb').onclick=()=>{const p=$('#lp');p.style.display=p.style.display=='none'?'':'none'};
+ $('#dc').oninput=e=>{T.c=e.target.value;T.e=false;tl()};$('#dw').onchange=e=>T.w=+e.target.value;$('#dp').onclick=()=>{T.e=false;tl()};$('#de').onclick=()=>{T.e=true;tl()};
+ $('#du').onclick=undoD;
+ $('#dr').onclick=redoD;
+ $('#dx').onclick=async()=>{const l=LID(act);if(l&&l.strokes&&l.strokes.length&&await sure('Clear all drawing on "'+l.name+'"?')){l.strokes=[];RS[l.id]=[];redraw(l);saveFn()}};
+ const sc=f=>{const q=snap();rz(q,q.vw*(f-1),q.vh*(f-1),0,0);saveFn()};$('#isb').onclick=()=>sc(.85);$('#ilb').onclick=()=>sc(1.15);$('#r90').onclick=()=>rotate(90);$('#r180').onclick=()=>rotate(180);$('#ial').onclick=()=>align('l');$('#iac').onclick=()=>align('c');$('#iar').onclick=()=>align('r');
+ $('#i2l').onclick=()=>{const el=sel.el,r=el.getBoundingClientRect(),p=$('#pg').getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
+  const l={id:uid(),type:'image',name:'Image',vis:true,img:el.dataset.img,x:(r.left+r.right)/2-p.left-w/2,y:(r.top+r.bottom)/2-p.top-h/2,w,h,rot:+el.dataset.rot||0};
+  el.remove();L.unshift(l);act=l.id;buildLayers();selectImg(lay(l),l);refresh()};
+ $('#ix').onclick=async()=>{if(!await sure('Delete this image?'))return;if(sel.l){L.splice(L.indexOf(sel.l),1);act='text';selectImg(null);buildLayers()}else{sel.el.remove();selectImg(null)}refresh()};
+ Object.entries(HD).forEach(([id,[ux,uy,w,n]])=>{$(id).onpointerdown=e=>{if(!sel)return;e.preventDefault();const h=e.target;h.setPointerCapture(e.pointerId);const x0=e.clientX,y0=e.clientY,s=snap();h.onpointermove=m=>{const dx=(m.clientX-x0)*(w?-1:1),dy=(m.clientY-y0)*(n?-1:1);if(ux&&uy){const f=(s.vw+dx)/s.vw;rz(s,s.vw*(f-1),s.vh*(f-1),0,0)}else rz(s,ux?dx:0,uy?dy:0,w,n)};h.onpointerup=()=>{h.onpointermove=h.onpointerup=null;saveFn()}}});
+ $('#lp').onclick=async e=>{if(e.target.id=='ld')return addDraw();const row=e.target.closest('[data-l]');if(!row)return;const l=LID(row.dataset.l),i=L.indexOf(l),a=e.target.dataset.a;
+  if(a=='eye')l.vis=!l.vis;else if(a=='up'&&i<L.length-1)[L[i],L[i+1]]=[L[i+1],L[i]];else if(a=='dn'&&i>0)[L[i],L[i-1]]=[L[i-1],L[i]];
+  else if(a=='ren'){const v=await ask('Layer name',l.name);if(v)l.name=v}
+  else if(a=='x'){if(!await sure('Delete layer "'+l.name+'"?'))return;L.splice(i,1);if(act==l.id)act='text';selectImg(null);buildLayers()}
+  else if(!a){act=l.id;if(dm&&l.type!='draw')dm=false;selectImg(l.type=='image'?lay(l):null,l.type=='image'?l:null)}
+  refresh()};
+ $('#lp').ondblclick=async e=>{const row=e.target.closest('[data-l]');if(!row||e.target.tagName=='BUTTON')return;const l=LID(row.dataset.l),v=await ask('Layer name',l.name);if(v){l.name=v;refresh()}};
+ document.onpointerdown=e=>{if(sel&&!e.target.closest('#ib,#hnd,#lp')&&e.target!=sel.el){if(sel.l){act='text';selectImg(null);applyLayers();panel()}else selectImg(null)}}}
+/* ---------- FLASHCARDS ---------- */
+function viewCards(){
+ $('#main').innerHTML=`<div class="side"><button class="p" id="nd">+ Deck</button><div id="dl"></div></div><div class="work" id="cw"></div>`;
+ $('#nd').onclick=async()=>{const n=await ask('Deck name (course, subject or topic)');if(n){const d={id:uid(),name:n};S.decks.push(d);await put('decks',d);S.deck=d.id;viewCards()}};
+ $('#dl').innerHTML=S.decks.map(d=>`<div class="it ${d.id==S.deck?'sel':''}" data-d="${d.id}"><span>🗂 ${esc(d.name)}</span><small>${S.cards.filter(c=>c.deck==d.id).length}</small><button data-a="ren">✎</button><button data-a="del">✕</button></div>`).join('')||'<div class="empty">Create a deck to begin.</div>';
+ $('#dl').onclick=async e=>{const it=e.target.closest('.it');if(!it)return;const d=S.decks.find(x=>x.id==it.dataset.d),a=e.target.dataset.a;
+  if(a=='ren'){const v=await ask('Rename deck',d.name);if(v){d.name=v;await put('decks',d);viewCards()}}
+  else if(a=='del'){const cs=S.cards.filter(c=>c.deck==d.id);if(await sure(`Delete deck "${d.name}" and its ${cs.length} card(s)?`)){for(const c of cs)await del('cards',c.id);S.cards=S.cards.filter(c=>c.deck!=d.id);S.decks=S.decks.filter(x=>x!=d);await del('decks',d.id);if(S.deck==d.id)S.deck=null;viewCards()}}
+  else{S.deck=d.id;viewCards()}};
+ deckPane()}
+const ST=['Not learned','Needs review','Learned'];
+function deckPane(){const w=$('#cw'),d=S.decks.find(x=>x.id==S.deck);if(!d){w.innerHTML='<div class="empty">Select a deck.</div>';return}
+ const cs=S.cards.filter(c=>c.deck==d.id),n=[0,1,2].map(i=>cs.filter(c=>(c.status|0)==i).length),pct=cs.length?Math.round(n[2]/cs.length*100):0;
+ w.innerHTML=`<div class="pad"><h2 style="margin:0 0 6px">${esc(d.name)}</h2>
+ <div class="bar"><i style="width:${cs.length?n[2]/cs.length*100:0}%;background:#3a9a5b"></i><i style="width:${cs.length?n[1]/cs.length*100:0}%;background:#e0a030"></i><i style="width:${cs.length?n[0]/cs.length*100:0}%;background:#c0504d"></i></div>
+ <p style="margin:6px 0">${cs.length} cards · ${n[2]} learned · ${n[1]} need review · ${n[0]} not learned · <b>${pct}% learned</b></p>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="p" id="ac">+ Card</button><button id="rv">▶ Review</button><label><input type="checkbox" id="sh"> Shuffle</label>
+ <select id="fl"><option value="all">All cards</option><option value="0">Not learned</option><option value="1">Needs review</option><option value="2">Learned</option><option value="nl">Not learned + needs review</option></select>
+ <input id="cq" placeholder="Search cards…" value="${esc(S.cq)}"></div><div class="grid" id="gr"></div></div>`;
+ $('#fl').value=S.filter;$('#fl').onchange=e=>{S.filter=e.target.value;deckPane()};$('#cq').oninput=e=>{S.cq=e.target.value;list()};
+ $('#ac').onclick=()=>cardEditor(null,d.id);$('#rv').onclick=()=>review(d.id,$('#sh').checked);
+ const flt=c=>S.filter=='all'||(S.filter=='nl'?(c.status|0)<2:(c.status|0)==S.filter);
+ function list(){const q=S.cq.toLowerCase(),L=cs.filter(c=>flt(c)&&(!q||plain(c.front+' '+c.back).toLowerCase().includes(q)));
+  $('#gr').innerHTML=L.map(c=>`<div class="card s${c.status|0}" data-i="${c.id}"><div class="f">${c.front}</div><div class="b">${c.back}</div><div class="a"><span style="flex:1">${ST[c.status|0]}</span><button data-a="e">Edit</button><button data-a="d">Copy</button><button data-a="m">Move</button><button data-a="x">✕</button></div></div>`).join('')||'<div class="empty">No cards match.</div>';
+  autoMath($('#gr'));resolveImgs($('#gr'))}
+ list();
+ $('#gr').onclick=async e=>{const el=e.target.closest('.card'),a=e.target.dataset.a;if(!el||!a)return;const c=S.cards.find(x=>x.id==el.dataset.i);
+  if(a=='e')cardEditor(c,d.id);
+  if(a=='d'){const k={...c,id:uid(),status:0};S.cards.push(k);await put('cards',k);viewCards()}
+  if(a=='m'){const o=S.decks.filter(x=>x.id!=d.id);if(!o.length)return alert('Create another deck first.');const v=await ask('Move to which deck?\n'+o.map((x,i)=>(i+1)+'. '+x.name).join('\n'),'1'),t=o[(+v||0)-1];if(t){c.deck=t.id;await put('cards',c);viewCards()}}
+  if(a=='x'&&await sure('Delete this card?')){S.cards=S.cards.filter(x=>x!=c);await del('cards',c.id);viewCards()}}}
+function cardEditor(c,deck){const m=modal(`<h3 style="margin-top:0">${c?'Edit':'New'} card</h3><small>Use $…$ for inline math and $$…$$ for display math.</small>
+ ${['front','back'].map(s=>`<div style="margin-top:8px"><b>${s=='front'?'Front':'Back'}</b> <button data-b="bold">B</button><button data-b="italic">I</button><button data-b="underline">U</button><button data-img="${s}">🖼</button><button data-pv="${s}">Preview</button><div class="side-ed" contenteditable="true" id="e_${s}">${c?c[s]:''}</div></div>`).join('')}
+ <div style="display:flex;gap:6px;justify-content:flex-end"><button id="cx">Cancel</button><button class="p" id="ok">Save card</button></div>`);
+ const f=m.querySelector('#e_front'),b=m.querySelector('#e_back');resolveImgs(m);
+ m.onmousedown=e=>{if(e.target.dataset.b)e.preventDefault()};
+ m.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>document.execCommand(x.dataset.b));
+ m.querySelectorAll('[data-img]').forEach(x=>x.onclick=()=>{const t=m.querySelector('#e_'+x.dataset.img);t.focus();pickImage(im=>{t.append(im)})});
+ m.querySelectorAll('[data-pv]').forEach(x=>x.onclick=()=>{const t=m.querySelector('#e_'+x.dataset.pv);if(t.dataset.raw!=null){t.innerHTML=t.dataset.raw;delete t.dataset.raw;t.contentEditable=true;resolveImgs(t)}else{t.dataset.raw=serialize(t);t.contentEditable=false;autoMath(t)}});
+ m.querySelector('#cx').onclick=()=>m.remove();
+ m.querySelector('#ok').onclick=async()=>{const g=e=>e.dataset.raw!=null?e.dataset.raw:serialize(e);const k=c||{id:uid(),deck,status:0};k.front=g(f);k.back=g(b);if(!plain(k.front).trim()&&!k.front.includes('<img')){alert('The front of the card is empty.');return}if(!c)S.cards.push(k);await put('cards',k);m.remove();viewCards()}}
+function review(deckId,shuf){const flt=S.filter;let q=S.cards.filter(c=>c.deck==deckId&&(flt=='all'||(flt=='nl'?(c.status|0)<2:(c.status|0)==flt)));
+ if(!q.length)return alert('No cards to review with this filter.');if(shuf)q=q.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ let i=0,fl=false;document.body.classList.add('rev');
+ const draw=()=>{const c=q[i];$('#main').innerHTML=`<div class="rv"><div class="row"><button id="xx">✕ Exit</button><span style="flex:1">${i+1}/${q.length}</span><span>${ST[c.status|0]}</span></div>
+ <div class="face" id="fc">${fl?c.back:c.front}</div><div class="row"><button id="pr">← Prev</button><button id="fp">Flip (space)</button><button id="nx">Next →</button></div>
+ <div class="row"><button data-s="0">1 Not learned</button><button data-s="1">2 Needs review</button><button data-s="2">3 Learned</button></div></div>`;
+  autoMath($('#fc'));resolveImgs($('#fc'));
+  $('#xx').onclick=exit;$('#fc').onclick=$('#fp').onclick=()=>{fl=!fl;draw()};$('#pr').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>mark(+b.dataset.s))};
+ const mv=d=>{i=Math.max(0,Math.min(q.length-1,i+d));fl=false;draw()};
+ const mark=async s=>{q[i].status=s;await put('cards',q[i]);if(i<q.length-1)mv(1);else draw()};
+ const exit=()=>{document.removeEventListener('keydown',key);viewCards()};
+ const key=e=>{if(e.target.matches('input,textarea'))return;if(e.key==' '){e.preventDefault();fl=!fl;draw()}else if(e.key=='ArrowRight')mv(1);else if(e.key=='ArrowLeft')mv(-1);else if('123'.includes(e.key)&&e.key)mark(+e.key-1);else if(e.key=='Escape')exit()};
+ document.addEventListener('keydown',key);draw()}
+/* ---------- SETTINGS ---------- */
+function viewSet(){$('#main').innerHTML=`<div class="pad" style="max-width:640px"><h2>Settings</h2><p><button id="th">Switch to ${S.theme=='dark'?'light':'dark'} theme</button></p>
+ <h3>Backup</h3><p>Everything is stored in this browser (IndexedDB). Export regularly to keep a backup file.</p><p><button class="p" id="ex">Export JSON backup</button> <button id="imp">Import backup…</button></p>
+ <p style="color:var(--mu)">Importing merges with your existing data; items with the same ID are overwritten.</p></div>`;
+ $('#th').onclick=async()=>{S.theme=S.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;await put('meta',{id:'theme',v:S.theme});viewSet()};
+ $('#ex').onclick=async()=>{const imgs=await all('images'),out={v:1,folders:S.folders,notes:S.notes,decks:S.decks,cards:S.cards,images:[]};
+  for(const i of imgs)out.images.push({id:i.id,type:i.blob.type,data:await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(i.blob)})});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));a.download='marginalia-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+ $('#imp').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.notes||!d.cards)throw Error('Not a Marginalia backup');
+  for(const im of d.images||[]){const b=await (await fetch(im.data)).blob();await put('images',{id:im.id,blob:b})}
+  for(const s of ['folders','notes','decks','cards'])for(const o of d[s]||[])await put(s,o);await load();alert('Import complete.');go('notes')}catch(e){alert('Import failed: '+e.message)}};i.click()}}
+async function load(){for(const s of ['folders','notes','decks','cards'])S[s]=await all(s);for(const s of ['folders','notes'])S[s].sort((a,b)=>(a.o??1e9)-(b.o??1e9));const t=await tx('meta','readonly',x=>x.get('theme'));if(t)S.theme=t.v;document.documentElement.dataset.theme=S.theme;S.deck=S.deck||(S.decks[0]||{}).id;S.note=S.note||(S.notes[0]||{}).id}
+window.addEventListener('load',async()=>{try{await open();await load();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();go('notes')}catch(e){$('#main').innerHTML='<div class="empty">Could not open browser storage: '+esc(e.message)+'. Private browsing may block IndexedDB.</div>'}});
+</script></body></html>

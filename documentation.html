@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LZNote Documentation</title>
+<style>
+:root{--bg:#f6f4ef;--pn:#fff;--tx:#23262b;--mu:#6b7078;--ln:#dcd8cf;--ac:#2f5d8a;--ac2:#e8eef5;color-scheme:light}
+:root[data-theme=dark]{--bg:#16181c;--pn:#1e2126;--tx:#e6e6e6;--mu:#9aa0a8;--ln:#343941;--ac:#7fb0e0;--ac2:#27313c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,'Iowan Old Style',serif}
+header{position:sticky;top:0;z-index:5;background:var(--pn);border-bottom:1px solid var(--ln);padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header b{font-size:20px;margin-right:10px}
+header button,.btn{font:inherit;font-size:14px;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:5px 12px;cursor:pointer;text-decoration:none}
+header button:hover,.btn:hover{background:var(--ac2)}header button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+header .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+section{display:none}section.on{display:block}
+h1{margin:.2em 0}h2{margin-top:1.7em;border-bottom:1px solid var(--ln);padding-bottom:4px}h3{margin-bottom:.3em}
+code,kbd{background:var(--ac2);border:1px solid var(--ln);border-radius:4px;padding:1px 5px;font:13px ui-monospace,Menlo,monospace}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:12px 16px;margin:14px 0}
+.ex{border-left:4px solid var(--ac);background:var(--pn);padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}.ex b:first-child{color:var(--ac)}
+.shot{margin:16px 0;text-align:center}.shot img{max-width:100%;border:1px solid var(--ln);border-radius:8px}.shot figcaption{font-size:13px;color:var(--mu);margin-top:4px}
+.shot.missing{border:2px dashed var(--ln);border-radius:8px;padding:26px 14px;background:var(--pn)}.shot.missing::before{content:"📸 SCREENSHOT TO ADD (" attr(data-file) "): " attr(data-hint);display:block;color:var(--mu);font:14px/1.5 sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--ln);padding:5px 9px;text-align:left}th{background:var(--ac2)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.links .btn{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:16px;border-top:1px solid var(--ln)}.pn button{font:inherit;font-size:14px;background:var(--ac);color:#fff;border:1px solid var(--ac);border-radius:6px;padding:7px 14px;cursor:pointer}:root[data-theme=dark] .pn button,:root[data-theme=dark] .links .btn{color:#10151a}
+</style><noscript><style>section{display:block}</style></noscript></head><body>
+<header><b>LZNote</b>
+<button data-s="overview">1 · What it does</button><button data-s="notes">2 · Notes</button><button data-s="flash">3 · Flashcards</button><button data-s="sched">4 · Schedule</button><button data-s="impl">5 · Implementation</button>
+<span class="sp"></span><button id="th" title="Switch between light and dark mode">🌙 Dark mode</button><a class="btn" href="index.html">Open the app ↗</a></header>
+<main>
+
+<section id="overview"><h1>LZNote</h1>
+<p><b>A browser-based workspace for students that combines note-taking, flashcards and a class schedule in one place, with no account, no server and no install.</b></p>
+<div class="links"><a class="btn" href="index.html">Open LZNote (web app)</a><a class="btn" href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub repository</a></div>
+<!-- TODO: replace YOUR-USERNAME/YOUR-REPO above (and in README) with the real repository URL. -->
+<figure class="shot" data-file="screenshots/overview.png" data-hint="the Notes tab full screen: sidebar with a course folder, a Cornell-style note with an equation, a code block and a highlight."><img src="screenshots/overview.png" alt="LZNote notes workspace" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>The LZNote notes workspace.</figcaption></figure>
+<h2>The problem</h2>
+<p>Students usually spread their coursework across several tools: a document editor for lecture notes, a separate flashcard app, a calendar for class times, and a PDF viewer or paper notebook for diagrams and handwriting. STEM courses add more friction: equations, code and sketches do not fit comfortably into a plain text editor, and cloud tools often require accounts and an internet connection.</p>
+<h2>What LZNote does</h2>
+<ul><li><b>Notes</b> with rich text, LaTeX equations, syntax-highlighted code blocks, images, freehand drawing and a layer system, organized in nested folders.</li>
+<li><b>Flashcards</b> in color-coded decks, with a front/back editor, review mode, shuffle and progress tracking.</li>
+<li><b>Schedule</b>: a monthly calendar of your courses, where each lecture or section day can be linked to a note or folder, so that day's notes are one click away.</li>
+<li><b>Private by design</b>: everything is stored in your own browser. Nothing is uploaded. JSON export and import give you backups, and any note can be exported to PDF.</li></ul>
+<h2>Why it helps</h2>
+<p>Everything for a class lives together: the course folder holds the notes, the flashcard deck holds the vocabulary, and the calendar leads you to the right note on the right day. Because it is a static web page, it can be hosted for free on GitHub Pages and used from any computer without signing up for anything.</p>
+</section>
+
+<section id="notes"><h1>Using Notes</h1>
+<h2>Folders and notes</h2>
+<p>Click <b>+ Folder</b> to create a folder (for example one per course) and <b>+ Note</b> to create a note. When you create a note you choose a page style: Blank, Binder paper, Cornell, Graph paper or Dot grid. Folders have <b>+</b> (new note inside), <b>+📁</b> (new subfolder), ✎ (rename) and ✕ (delete, with confirmation). Click a folder or its arrow to collapse it, or use <b>▾▸</b> to collapse everything.</p>
+<div class="ex"><b>Example.</b> Create the folder <code>CS 101</code>, add the subfolders <code>Lectures</code> and <code>Homework</code>, then drag a note onto <code>Lectures</code>. Drag a folder onto the middle of another folder to nest it, or onto its top or bottom edge to reorder.</div>
+<figure class="shot" data-file="screenshots/notes-folders.png" data-hint="sidebar showing a course folder with two subfolders, a few notes, and the search box."><img src="screenshots/notes-folders.png" alt="Folder tree" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Nested folders, notes and search.</figcaption></figure>
+<p>The search box filters by note title and content. Notes save automatically as you type.</p>
+
+<h2>Formatting text</h2>
+<p>The toolbar has two rows. The top row has the title, page style, heading and size menus, bold/italic/underline/strikethrough, text color, highlight, and lists. The bottom row has alignment, link, equation, code, image, draw, undo/redo, the save indicator and <b>⬇ PDF</b>.</p>
+<ul><li><b>Text color:</b> click the colored <b>A</b>, pick a swatch, and what you type next uses that color. The <b>A</b> always shows the color at your cursor.</li>
+<li><b>Highlight:</b> select text, click <b>🖍 Highlight</b>, choose a color and optionally write a comment. Hover over highlighted text to read the comment. To edit or remove it, place the cursor inside the highlight and click the button again.</li>
+<li><b>Links:</b> with text selected, <b>🔗</b> turns it into a link. With nothing selected, it asks for an address and optional display text and inserts a link at the cursor. Ctrl/⌘ + click opens a link.</li></ul>
+<figure class="shot" data-file="screenshots/notes-toolbar.png" data-hint="the two-row toolbar with the text-color palette open and a highlighted word with its comment tooltip showing."><img src="screenshots/notes-toolbar.png" alt="Toolbar" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Two-row toolbar, color palette and highlight comment.</figcaption></figure>
+
+<h2>Equations (LaTeX)</h2>
+<p>Click <b>∑ Equation</b>, type LaTeX, and watch the live preview. Tick “Display” for a centered equation, or leave it unticked to place it inline in a sentence. Snippet buttons insert common structures. Errors are shown in the preview. Hover over an equation to see its clickable area and click it to edit the source later.</p>
+<div class="ex"><b>Examples.</b> <code>\int_0^1 x^2\,dx = \tfrac13</code> &nbsp; <code>\frac{d}{dx}\sin x = \cos x</code> &nbsp; <code>\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}</code> &nbsp; <code>P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}</code></div>
+<figure class="shot" data-file="screenshots/notes-equation.png" data-hint="the equation dialog with a matrix or integral typed and the live preview visible."><img src="screenshots/notes-equation.png" alt="Equation dialog" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>The equation dialog with live preview.</figcaption></figure>
+
+<h2>Code blocks</h2>
+<p>Click <b>{ } Code</b>. Each block has a language menu (Python, JavaScript, TypeScript, Java, C++, SQL, R, Bash, HTML, CSS), syntax highlighting, a <b>Copy</b> button and a <b>✕ Delete</b> button. Drag the bottom-right corner to resize it. The Tab key inserts four spaces.</p>
+
+<h2>Images</h2>
+<p>Click <b>🖼 Image</b>, then drag and drop a file or click to choose one. Next, choose how to insert it:</p>
+<ul><li><b>Insert into text</b>: the image flows with your writing.</li><li><b>Insert as layer</b>: a movable image behind your text, ideal as a background you can draw on.</li></ul>
+<p>A selected image shows eight handles (four corners, four sides) for stretching, plus a bar with <b>✥ Move</b> (turn on, then drag), rotate 90°/180°, left/center/right alignment, <b>Convert to layer</b> and <b>Delete</b>. Images stay inside the page margins.</p>
+<figure class="shot" data-file="screenshots/notes-image.png" data-hint="a selected image showing the 8 resize handles and the image bar above the page."><img src="screenshots/notes-image.png" alt="Image editing" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Resizing and moving an image.</figcaption></figure>
+
+<h2>Drawing and layers</h2>
+<p>Click <b>✏ Draw</b> to draw over your page with the mouse or touchscreen. The page gets a red outline while you draw. Choose a color, size, pen or eraser, then undo/redo (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd>), clear the layer, or press <b>Done</b>.</p>
+<p>The <b>☰ Layers</b> tab on the right edge opens the layer panel. Text, drawings and images are separate layers that you can show/hide, rename, reorder (▲▼) or delete. Selecting a drawing layer turns draw mode on; selecting any other layer turns it off. The page is a fixed letter-width sheet, so drawings and text always stay lined up.</p>
+<div class="ex"><b>Example.</b> Insert a lab diagram as a layer, add a drawing layer above it, and circle the parts you are asked about on the exam. Hide the drawing layer to see the clean diagram.</div>
+<figure class="shot" data-file="screenshots/notes-draw-layers.png" data-hint="draw mode active: handwriting circled over text/image, drawing toolbar visible and the layers panel open."><img src="screenshots/notes-draw-layers.png" alt="Drawing and layers" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Draw mode with the layer panel.</figcaption></figure>
+
+<h2>Export, backup and shortcuts</h2>
+<p><b>⬇ PDF</b> saves the current note as a letter-size PDF. In <b>Settings</b>, <b>Export JSON backup</b> saves everything (including images) to a file and <b>Import backup</b> restores it. Click <b>Hotkeys</b> in the header for the shortcut list.</p>
+<table><tr><th>Shortcut</th><th>Action</th></tr><tr><td><kbd>Ctrl/⌘</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></td><td>Bold / italic / underline</td></tr><tr><td><kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></td><td>Strikethrough</td></tr><tr><td><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd>, <kbd>Y</kbd></td><td>Undo / redo (text or drawing)</td></tr></table>
+</section>
+
+<section id="flash"><h1>Using Flashcards</h1>
+<h2>Decks</h2>
+<p>Click <b>+ Deck</b>, type a name and optionally pick a color. The color appears as an underline in the deck list and under the deck title. Use ✎ to rename or recolor a deck, and ✕ to delete it (with confirmation). Each deck shows totals and a progress bar for learned, needs-review and not-learned cards.</p>
+<h2>Cards</h2>
+<p>Click <b>+ Card</b>. The editor opens on the <b>front</b>; press <b>Flip to back ↻</b> to write the back, which has index-card ruling. Use bold/italic/underline, add an image with <b>🖼 Image</b>, and write math between dollar signs: <code>$x^2$</code> inline or <code>$$\int_0^1 x\,dx$$</code> centered.</p>
+<div class="ex"><b>Example.</b> Front: <code>What is $\frac{d}{dx}\sin x$?</code> &nbsp; Back: <code>$\cos x$</code>. Add the deck color blue and the deck title <code>Calculus – Derivatives</code>.</div>
+<p>In the deck view each card shows only its front. Click the round <b>↻</b> in the top-right corner to flip it. <b>Edit</b>, <b>Copy</b>, <b>Move</b> (to another deck) and <b>✕</b> are along the bottom. The card's top-border color shows its status. Use the search box and the status filter to find cards.</p>
+<figure class="shot" data-file="screenshots/flashcards-list.png" data-hint="the deck list with colored underlines and a grid of cards, one flipped to show the ruled back."><img src="screenshots/flashcards-list.png" alt="Deck view" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Decks and cards.</figcaption></figure>
+<h2>Review mode</h2>
+<p>Click <b>▶ Review</b> (tick <b>Shuffle</b> first for random order; this does not change the deck). Click the card or press <kbd>Space</kbd> to flip, <kbd>←</kbd>/<kbd>→</kbd> to move, and press <kbd>1</kbd> Not learned, <kbd>2</kbd> Needs review or <kbd>3</kbd> Learned. <kbd>Esc</kbd> exits. Statuses are saved, so you can set the filter to “Not learned + needs review” and drill only what you still need.</p>
+<figure class="shot" data-file="screenshots/flashcards-review.png" data-hint="review mode showing the back of a card with ruled lines and the three status buttons."><img src="screenshots/flashcards-review.png" alt="Review mode" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Review mode.</figcaption></figure>
+</section>
+
+<section id="sched"><h1>Using Schedule</h1>
+<p>The Schedule tab shows a monthly calendar like Google Calendar. Use ‹ and › to change months and <b>Today</b> to return to the current one.</p>
+<h2>Adding a course</h2>
+<p>Click <b>+ Course</b> and fill in the name, description and color. Tick <b>Create a course folder</b> to make a folder in Notes for the course; anything you create for it goes inside. Then click <b>+ Lecture</b> or <b>+ Section</b>, choose the weekdays (one or several), and optionally a start and end time.</p>
+<div class="ex"><b>Example.</b> Course <code>CS 101</code>, color green. Lecture on <b>Tu</b> and <b>Th</b>, 10:00–11:20. Section on <b>Fr</b>, 14:00. Every Tuesday, Thursday and Friday of the month now shows a colored event.</div>
+<figure class="shot" data-file="screenshots/course-dialog.png" data-hint="the course dialog with a lecture on Tu/Th with times and a section on Fr."><img src="screenshots/course-dialog.png" alt="Course dialog" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Creating a course.</figcaption></figure>
+<p>Each day lists events in time order. Events with no time come after the timed ones, in the order you added them.</p>
+<figure class="shot" data-file="screenshots/schedule-calendar.png" data-hint="a month with 3 to 4 colored courses and at least one event showing the ↗ button."><img src="screenshots/schedule-calendar.png" alt="Calendar" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>The monthly calendar.</figcaption></figure>
+<h2>Managing courses</h2>
+<p>The checkbox beside a course turns it on or off on the calendar. <b>Archive</b> (after confirmation) hides the course from the calendar and hides its folder in Notes, without deleting anything; tick “Show archived” and click <b>Unarchive</b> to bring it back. ✎ edits a course, including its lectures and sections.</p>
+<h2>Linking notes to a day</h2>
+<p>Click an event to open that specific day's lecture or section. Links apply to <b>that date only</b>, not to every meeting of the class.</p>
+<ul><li><b>Assign an existing note or folder</b> from the drop-down.</li><li><b>+ New note</b>: type a name; the note is created in the course folder, linked, and opened.</li><li><b>+ New folder &amp; note</b>: type both names; both are created and linked, and the new note opens.</li></ul>
+<p>Events with something linked show a small <b>↗</b> button that jumps straight to the note in the Notes tab. If only a folder is linked it opens the first note inside it, or an empty “select or create a note” screen if the folder is empty.</p>
+<figure class="shot" data-file="screenshots/schedule-link.png" data-hint="the event dialog for one lecture date showing a linked note and the + New note / + New folder &amp; note buttons."><img src="screenshots/schedule-link.png" alt="Event dialog" onerror="this.parentNode.classList.add('missing');this.remove()"><figcaption>Linking notes to one day's lecture.</figcaption></figure>
+</section>
+
+<section id="impl"><h1>Implementation details</h1>
+<h2>Architecture</h2>
+<p>LZNote is a static, single-file web app: <code>index.html</code> contains the HTML, CSS and plain JavaScript (no framework, no build step, no backend). It is deployed by GitHub Pages, and this documentation is the separate <code>documentation.html</code>. The code is organized into functions per module: storage, notes, layers/drawing, flashcards, schedule and settings.</p>
+<h2>Packages and libraries</h2>
+<p>All libraries are loaded from the cdnjs CDN, so the first load needs an internet connection.</p>
+<table><tr><th>Library</th><th>Used for</th></tr>
+<tr><td>KaTeX 0.16.9 (+ auto-render)</td><td>Rendering LaTeX equations in notes and flashcards</td></tr>
+<tr><td>highlight.js 11.9.0</td><td>Syntax highlighting in code blocks</td></tr>
+<tr><td>html2canvas 1.4.1</td><td>Capturing the note page as an image for PDF export</td></tr>
+<tr><td>jsPDF 2.5.1</td><td>Assembling the captured pages into a PDF file</td></tr></table>
+<p>Everything else uses built-in browser features: <code>contenteditable</code> with <code>document.execCommand</code> for rich text, the Canvas 2D API for drawing, the Selection/Range API for highlights and links, HTML5 drag-and-drop for the folder tree, and IndexedDB for storage.</p>
+<h2>How data is stored locally</h2>
+<p>Data lives in the browser's <b>IndexedDB</b> in a database named <code>marginalia</code> (the app's original name, kept so existing data is not lost), version 2, with these object stores:</p>
+<table><tr><th>Store</th><th>Contents</th></tr>
+<tr><td><code>folders</code></td><td>Folder name, parent folder (for nesting), collapsed state, sort order</td></tr>
+<tr><td><code>notes</code></td><td>Title, folder, page style, the note's text as HTML, and its layers (drawing strokes stored as point lists, image layer positions, sizes and rotation)</td></tr>
+<tr><td><code>images</code></td><td>Uploaded images as binary Blobs. Notes and cards store only an image ID, so large images are not embedded as Base64 text</td></tr>
+<tr><td><code>decks</code>, <code>cards</code></td><td>Deck name and color; cards with front/back HTML, deck reference and review status. Moving a card only changes its deck reference</td></tr>
+<tr><td><code>courses</code></td><td>Course name, description, color, on/archived state, linked folder, lectures/sections, and per-date note links</td></tr>
+<tr><td><code>meta</code></td><td>Preferences such as the light/dark theme</td></tr></table>
+<p>Notes autosave about half a second after you stop typing, and drawings and layer changes save immediately. The browser is asked for persistent storage so data survives restarts. Data is private to one browser on one device: clearing site data deletes it, so use <b>Settings → Export JSON backup</b> regularly. The export contains every store, with images converted to data URLs, and import merges it back.</p>
+<h2>Design notes</h2>
+<ul><li>The note page is a fixed 816 px (letter-width) sheet, so text, drawings and image layers share one coordinate system and never drift apart when the window is resized.</li>
+<li>Drawings are saved as vector strokes, so they can be undone, redone and re-rendered exactly. The eraser removes pixels only from the active drawing layer.</li>
+<li>Highlights, equations and code blocks are stored as ordinary HTML elements with data attributes (for example the LaTeX source), which keeps the source editable later.</li></ul>
+<h2>Running and deploying</h2>
+<p>Open <code>index.html</code> in a browser to run it locally. To deploy, push the repository to GitHub and enable <b>Settings → Pages → Deploy from branch</b> (main, root folder). The app will be served at <code>index.html</code> and this page at <code>documentation.html</code>. Add screenshots to a <code>screenshots/</code> folder using the file names shown in the dashed placeholders.</p>
+<div class="links"><a class="btn" href="index.html">Open LZNote</a><a class="btn" href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub repository</a></div>
+</section>
+</main>
+<script>
+const B=[...document.querySelectorAll('header button[data-s]')],S=[...document.querySelectorAll('section')],T=B.map(b=>b.textContent.replace(/^\d+\s*·\s*/,''));
+function show(id){if(!S.some(s=>s.id==id))id='overview';S.forEach(s=>s.classList.toggle('on',s.id==id));B.forEach(b=>b.classList.toggle('on',b.dataset.s==id));scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='pn';d.innerHTML=(i?`<button data-g="${S[i-1].id}">← Previous: ${T[i-1]}</button>`:'<span></span>')+(i<S.length-1?`<button data-g="${S[i+1].id}">Next: ${T[i+1]} →</button>`:'<span></span>');s.append(d)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)show(g.dataset.g)});
+B.forEach(b=>b.onclick=()=>show(b.dataset.s));addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const root=document.documentElement,th=document.getElementById('th');
+function setTheme(t){root.dataset.theme=t;th.textContent=t=='dark'?'☀ Light mode':'🌙 Dark mode';try{localStorage.setItem('lzdoc-theme',t)}catch(e){}}
+let sv=null;try{sv=localStorage.getItem('lzdoc-theme')}catch(e){}
+setTheme(sv||'light');th.onclick=()=>setTheme(root.dataset.theme=='dark'?'light':'dark');
+show(location.hash.slice(1));
+</script></body></html>

@@ -97,7 +97,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* ---------- storage (IndexedDB) ---------- */
 let db;const STORES=['folders','notes','decks','cards','images','meta','courses'];
-const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('marginalia',2);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)});
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('lznote',2);r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:'id'})});r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)});
 const tx=(s,m,f)=>new Promise((ok,no)=>{const t=db.transaction(s,m),r=f(t.objectStore(s));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)});
 const put=(s,o)=>tx(s,'readwrite',x=>x.put(o)).catch(e=>alert('Storage error: '+e.message));
 const del=(s,id)=>tx(s,'readwrite',x=>x.delete(id));const all=s=>tx(s,'readonly',x=>x.getAll());
@@ -124,7 +124,7 @@ $('#tK').onclick=()=>{const R=(k,d)=>`<tr><td style="padding:2px 14px 2px 0"><kb
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 function viewNotes(){
  $('#main').innerHTML=`<div class="side"><div style="display:flex;gap:4px"><button class="p" id="nn">+ Note</button><button id="nf">+ Folder</button><button id="ca" title="Collapse / expand all folders">▾▸</button></div><input id="sq" placeholder="Search notes…" style="width:100%;margin-top:8px" value="${esc(S.q)}"><div id="tree"></div></div><div class="work" id="nw"></div>`;
- $('#nn').onclick=()=>pickTpl(t=>newNote(null,t));$('#nf').onclick=async()=>{const n=await ask('Folder name (e.g. a course)');if(n){const f={id:uid(),name:n};S.folders.push(f);await put('folders',f);tree()}};
+ $('#nn').onclick=()=>pickTpl(t=>newNote(null,t));$('#nf').onclick=async()=>{const n=await ask('Folder name');if(n){const f={id:uid(),name:n};S.folders.push(f);await put('folders',f);tree()}};
  $('#sq').oninput=e=>{S.q=e.target.value;tree()};tree();dnd();openNote(S.note)}
 const TPL=[['blank','Blank'],['lined','Binder paper'],['cornell','Cornell'],['grid','Graph paper'],['dots','Dot grid']];
 function pickTpl(cb){const m=modal(`<h3 style="margin-top:0">New note: choose a page style</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px">${TPL.map(([k,l])=>`<div data-t="${k}" style="cursor:pointer;text-align:center"><div class="t-${k}" style="height:130px;border:1px solid var(--ln);position:relative;overflow:hidden;margin-bottom:4px"></div>${l}</div>`).join('')}</div>`);m.onclick=e=>{const d=e.target.closest('[data-t]');if(d){m.remove();cb(d.dataset.t)}else if(e.target==m)m.remove()}}
@@ -433,7 +433,7 @@ function sessDialog(c,s,d){const key=dkey(d)+'|'+s.id;c.links=c.links||{};
  m.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{m.remove();openLink(links[b.dataset.o].l)});
  m.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>save(cur.filter((_,k)=>k!=b.dataset.u)))}
 function courseDialog(c0){const nc=!c0,c=c0||{id:uid(),name:'',desc:'',color:DC[5],on:true,archived:false,folder:null,sessions:[]},ses=JSON.parse(JSON.stringify(c.sessions));let col=c.color;
- const m=modal(`<h3 style="margin-top:0">${nc?'New':'Edit'} course</h3><input id="cn" placeholder="Course name (e.g. CS 101)" style="width:100%" value="${esc(c.name)}"><textarea id="cd" rows="2" placeholder="Description (optional)" style="width:100%;margin-top:8px">${esc(c.desc)}</textarea><div style="margin:10px 0 4px">Color</div><div id="cc" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+ const m=modal(`<h3 style="margin-top:0">${nc?'New':'Edit'} course</h3><input id="cn" placeholder="Course name" style="width:100%" value="${esc(c.name)}"><textarea id="cd" rows="2" placeholder="Description (optional)" style="width:100%;margin-top:8px">${esc(c.desc)}</textarea><div style="margin:10px 0 4px">Color</div><div id="cc" style="display:flex;gap:8px;flex-wrap:wrap"></div>
  <div style="margin:12px 0">${c.folder?'📁 This course has a folder; its notes and subfolders live inside it.':'<label><input type="checkbox" id="cf" '+(nc?'checked':'')+'> Create a course folder (notes and subfolders go inside it)</label>'}</div>
  <div style="display:flex;gap:6px;align-items:center"><b>Meetings</b><button id="al">+ Lecture</button><button id="as">+ Section</button></div><div id="ss"></div>
  <div style="display:flex;justify-content:space-between;margin-top:14px"><span>${nc?'':'<button id="cdl">Delete course</button>'}</span><span><button id="cx">Cancel</button> <button class="p" id="cok">Save</button></span></div>`);
